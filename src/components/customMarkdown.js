@@ -1,6 +1,5 @@
 import React from "react"
-import Highlight, { defaultProps } from 'prism-react-renderer'
-import theme from 'prism-react-renderer/themes/github'
+import { Highlight, themes } from 'prism-react-renderer'
 
 import '../styling/markdown.sass'
 
@@ -88,26 +87,19 @@ export const BlockQuote = (props) => {
 	);
 }
 
-export const Code = (props) => {
-	console.log("Hai fuckin yahhhh");
-	return (
-		<code className="markdown">{props.children}</code>
-	);
-}
-
 /** https://codetrain.io/adding-prism-syntax-highlighting-to-gatsby-mdx */
 export const CodeBlock = (props) => {
 	const className = props.children.props.className || ''
 	const matches = className.match(/language-(?<lang>.*)/)
 	return (
-		<Highlight {...defaultProps} code={props.children.props.children.trim()} language={
+		<Highlight code={props.children.props.children.trim()} language={
 			matches && matches.groups && matches.groups.lang
 				? matches.groups.lang
 				: ''
 		}
-			theme={theme}>
+			theme={themes.github}>
 			{({ className, style, tokens, getLineProps, getTokenProps }) => (
-				<pre className={className} style={{ ...style, padding: '20px' }}>
+				<pre className={className} style={{ ...style, padding: '20px', tabSize: 4 }}>
 					{tokens.map((line, i) => (
 						<div key={i} {...getLineProps({ line, key: i })}>
 							{line.map((token, key) => (
@@ -122,7 +114,6 @@ export const CodeBlock = (props) => {
 }
 
 export const Custom = {
-	code: Code,
 	h1: H1,
 	h2: H2,
 	h3: H3,

@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect, useState } from "react"
 import { StaticImage } from "gatsby-plugin-image"
 
 import "../styling/headshot.sass"
@@ -11,8 +11,12 @@ const captions = [
 ]
 
 const Headshot = (props) => {
-	const index = Math.floor((Math.random() * captions.length))
-	const caption = captions[index]
+	const [caption, setCaption] = useState(captions[0])
+
+	// Randomize after mount, otherwise the prerendered HTML won't match the client and hydration fails
+	useEffect(() => {
+		setCaption(captions[Math.floor(Math.random() * captions.length)])
+	}, [])
 
 	return (
 		<div className="headshot" >

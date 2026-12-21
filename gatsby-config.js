@@ -13,7 +13,6 @@ module.exports = {
 			},
 		},
 		"gatsby-plugin-image",
-		"gatsby-plugin-react-helmet",
 		{
 			resolve: "gatsby-plugin-sitemap",
 			options: {
@@ -50,6 +49,5 @@ module.exports = {
 			},
 			__key: "pages",
 		},
-		"gatsby-plugin-open-graph-images",
 	],
 };

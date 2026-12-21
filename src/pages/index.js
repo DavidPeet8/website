@@ -1,21 +1,16 @@
 import React from "react"
 import { graphql } from "gatsby"
-import { MDXProvider } from "@mdx-js/react"
 
-import * as CustomMarkdown from "../components/customMarkdown"
 import ItemList from "../components/itemlist"
 import About from "../components/about"
 import Headshot from "../components/headshot"
 import Modal from "../components/modal"
-import GitLink from "../components/gitlink"
-import PageHelmet from "../components/helmet"
+import PageHead from "../components/pageHead"
 
 import "../styling/index.sass"
 
-const shortcodes = {
-	...CustomMarkdown.Custom,
-	GitLink: GitLink,
-}
+// allMdx only exposes raw MDX source, so the compiled components are imported via webpack instead
+const mdxModules = require.context("./", true, /\.mdx$/);
 
 class IndexPage extends React.Component {
 	constructor(props) {
@@ -32,8 +27,9 @@ class IndexPage extends React.Component {
 			openSource: [],
 		};
 
-		for (let el of props.data.allMdx.nodes) {
-			if (el.frontmatter.hidden) continue;
+		for (let node of props.data.allMdx.nodes) {
+			if (node.frontmatter.hidden) continue;
+			const el = { ...node, Content: mdxModules("./" + node.parent.relativePath).default };
 			switch (el.frontmatter.type) {
 				case "about":
 					this.content.about = el; break;
@@ -64,35 +60,32 @@ class IndexPage extends React.Component {
 	render() {
 		return (
 			<section className="page" role="button" tabIndex={-1} onClick={this.hideModal} onKeyDown={this.hideModal}>
-				<PageHelmet />
-				<MDXProvider components={shortcodes}>
-					<div className="content">
-						<div className="intro">
-							<Headshot />
-							<About el={this.content.about} />
-						</div>
-
-						<div id="open-source" className="open-source-intro">
-							<h1 className="markdown">Open Source</h1>
-							<p className="markdown"></p>
-						</div>
-						<ItemList elementlist={this.content.openSource} setModal={this.showModal} />
-
-						<div id="experience" className="experience-intro">
-							<h1 className="markdown">Experience</h1>
-							<p className="markdown"></p>
-						</div>
-						<ItemList elementlist={this.content.positions} setModal={this.showModal} />
-
-						<div id="projects" className="projects-intro">
-							<h1 className="markdown">Projects</h1>
-							<p className="markdown"></p>
-						</div>
-						<ItemList elementlist={this.content.projects} setModal={this.showModal} />
+				<div className="content">
+					<div className="intro">
+						<Headshot />
+						<About el={this.content.about} />
 					</div>
-					<div className="spacer"></div>
-					<Modal register={this.regModal} />
-				</MDXProvider>
+
+					<div id="open-source" className="open-source-intro">
+						<h1 className="markdown">Open Source</h1>
+						<p className="markdown"></p>
+					</div>
+					<ItemList elementlist={this.content.openSource} setModal={this.showModal} />
+
+					<div id="experience" className="experience-intro">
+						<h1 className="markdown">Experience</h1>
+						<p className="markdown"></p>
+					</div>
+					<ItemList elementlist={this.content.positions} setModal={this.showModal} />
+
+					<div id="projects" className="projects-intro">
+						<h1 className="markdown">Projects</h1>
+						<p className="markdown"></p>
+					</div>
+					<ItemList elementlist={this.content.projects} setModal={this.showModal} />
+				</div>
+				<div className="spacer"></div>
+				<Modal register={this.regModal} />
 			</section>
 		);
 	}
@@ -100,7 +93,7 @@ class IndexPage extends React.Component {
 
 export const query = graphql`
 	query WorkQuery {
-		allMdx(sort: {order: DESC, fields: frontmatter___index}) {
+		allMdx(sort: {frontmatter: {index: DESC}}) {
 			nodes {
 				frontmatter {
 					company
@@ -111,10 +104,16 @@ export const query = graphql`
 					splash
 					time
 				}
-				body
+				parent {
+					... on File {
+						relativePath
+					}
+				}
 			}
     	}
 	}
 `
+
+export const Head = () => <PageHead />
 
 export default IndexPage

@@ -13,7 +13,7 @@ class OpenSource extends React.Component {
 
 	toggleModal(event) {
 		event.stopPropagation();
-		this.setModal(this.model.body);
+		this.setModal(this.model.Content);
 	}
 
 	render() {

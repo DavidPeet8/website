@@ -1,12 +1,12 @@
 import React from "react"
-import { MDXRenderer } from "gatsby-plugin-mdx"
 
 import "../styling/about.sass"
 
 const About = ({ el }) => {
+	const Content = el.Content;
 	return (
 		<div className="about">
-			<MDXRenderer>{el.body}</MDXRenderer>
+			<Content />
 		</div>
 	);
 }

@@ -1,5 +1,4 @@
 import React from "react"
-import { MDXRenderer } from "gatsby-plugin-mdx"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 import "../utils/fontawesome"
@@ -37,12 +36,13 @@ class Modal extends React.Component {
 
 	render() {
 		if (!this.state.show) return (<></>);
+		const Content = this.state.content;
 		return (
 			<div className="modal" role="button" tabIndex={0} onClick={this.clickhandler} onKeyDown={this.clickhandler}>
 				<div className="close" role="button" tabIndex={0} onClick={this.hide} onKeyDown={this.hide}>
 					<FontAwesomeIcon icon="times" />
 				</div>
-				<MDXRenderer>{this.state.content}</MDXRenderer>
+				<Content />
 			</div>
 		);
 	}
