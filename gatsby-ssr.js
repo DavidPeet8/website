@@ -1,1 +1,1 @@
-export { wrapRootElement } from "./src/utils/wrapRootElement"
+export { wrapRootElement } from "./gatsby-browser"

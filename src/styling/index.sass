@@ -1,41 +1,28 @@
-@import "./colorscheme"
+@use "./colorscheme" as *
 
-body
-	background-color: $primary
-	margin: 0
-	border: 0
+.content
+	max-width: 70%
+	margin: 0 auto 150px
 
-@media only screen and (min-width: 1000px)
+.about
+	margin: 0 20px
+
+.section
+	margin-top: 50px
+	color: $secondary
+
+	h2
+		margin: 0.67em 0
+		font-size: 2em
+
+@media (max-width: 999px)
 	.content
-		margin: 0 auto
-		max-width: 70%
-
-@media only screen and (max-width: 999px) and (min-width: 600px)
-	.content
-		margin: 0 auto
 		max-width: 85%
 
-@media only screen and (max-width: 599px)
+@media (max-width: 599px)
 	.content
-		margin: 0 auto
 		max-width: 100%
+		margin-bottom: 0
 
-.intro
-	margin-top: 30px
-	display: flex
-	flex-direction: column
-	justify-content: space-around
-	align-items: center
-	flex-wrap: wrap-reverse
-
-.projects-intro, .experience-intro, .open-source-intro
-	color: $secondary
-	margin-top: 50px
-
-@media only screen and (max-width: 599px)
-	.projects-intro, .experience-intro, .open-source-intro
+	.section
 		padding: 20px
-
-@media only screen and (min-width: 600px)
-	.spacer
-		margin-bottom: 150px

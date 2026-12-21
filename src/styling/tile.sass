@@ -1,0 +1,42 @@
+@use "./colorscheme" as *
+
+// Each tile sets its own image through the --tile-image custom property
+.tile
+	display: block
+	width: 100%
+	margin: 20px 0
+	padding: 0
+	border: 0
+	border-radius: 4px
+	background: $light-gradient
+	color: $secondary-text
+	font: inherit
+	text-align: left
+	overflow: hidden
+	cursor: pointer
+
+.tile-body
+	display: block
+	min-height: 134px
+	padding: 20px 20px 36px
+	border: 15px solid $secondary-transparent
+	background: $secondary-transparent center / contain no-repeat padding-box
+	background-image: var(--tile-image)
+	background-blend-mode: overlay
+
+.tile-title
+	display: block
+	margin: 0.67em 0
+	font-size: 2em
+	font-weight: bold
+
+.tile-project
+	background: var(--tile-image) center / cover
+
+	.tile-body
+		background-image: none
+
+@media (max-width: 599px)
+	.tile
+		margin: 0
+		border-radius: 0

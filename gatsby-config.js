@@ -1,8 +1,6 @@
 module.exports = {
-	pathPrefix: "/",
 	siteMetadata: {
-		siteUrl: "https://website.davidpeet.md",
-		title: "David Peet",
+		siteUrl: "https://website.davidpeet.me",
 	},
 	plugins: [
 		"gatsby-plugin-sass",
@@ -13,33 +11,21 @@ module.exports = {
 			},
 		},
 		"gatsby-plugin-image",
-		{
-			resolve: "gatsby-plugin-sitemap",
-			options: {
-				excludes: [`/__generated/*`],
-			},
-		},
+		"gatsby-plugin-sitemap",
 		{
 			resolve: "gatsby-plugin-manifest",
 			options: {
 				icon: "src/images/favicon.svg",
 			},
 		},
-		{
-			resolve: "gatsby-plugin-mdx",
-			options: {
-				extensions: [".md", ".mdx"],
-			},
-		},
+		"gatsby-plugin-mdx",
 		"gatsby-plugin-sharp",
-		"gatsby-transformer-sharp",
 		{
 			resolve: "gatsby-source-filesystem",
 			options: {
 				name: "images",
 				path: "./src/images/",
 			},
-			__key: "images",
 		},
 		{
 			resolve: "gatsby-source-filesystem",
@@ -47,7 +33,6 @@ module.exports = {
 				name: "pages",
 				path: "./src/pages/",
 			},
-			__key: "pages",
 		},
 	],
 };

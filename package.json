@@ -8,12 +8,11 @@
 		"gatsby"
 	],
 	"scripts": {
-		"develop": "gatsby develop",
 		"start": "gatsby develop",
 		"build": "gatsby build",
 		"serve": "gatsby serve",
 		"clean": "gatsby clean",
-		"deploy": "gatsby clean && gatsby build --prefix-paths && cp ./CNAME ./public && gh-pages -d public"
+		"deploy": "gatsby clean && gatsby build && gh-pages -d public"
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -30,7 +29,6 @@
 		"gatsby-plugin-sharp": "^5.16.0",
 		"gatsby-plugin-sitemap": "^6.16.0",
 		"gatsby-source-filesystem": "^5.16.0",
-		"gatsby-transformer-sharp": "^5.16.0",
 		"prism-react-renderer": "^2.4.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",

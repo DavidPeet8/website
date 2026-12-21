@@ -10,7 +10,7 @@ const captions = [
 	"Code goes brrrrr",
 ]
 
-const Headshot = (props) => {
+const Headshot = () => {
 	const [caption, setCaption] = useState(captions[0])
 
 	// Randomize after mount, otherwise the prerendered HTML won't match the client and hydration fails
@@ -19,13 +19,13 @@ const Headshot = (props) => {
 	}, [])
 
 	return (
-		<div className="headshot" >
-			<a className="img-wrapper" href="https://github.com/DavidPeet8">
-				<StaticImage src="../images/profile.webp" alt="Headshot" />
+		<div className="headshot">
+			<a href="https://github.com/DavidPeet8">
+				<StaticImage src="../images/profile.webp" alt="David Peet" width={400} />
 			</a>
-			<em className="markdown caption">{caption}</em>
+			<em>{caption}</em>
 		</div>
-	);
+	)
 }
 
-export default Headshot;
+export default Headshot

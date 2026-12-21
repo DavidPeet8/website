@@ -1,23 +1,14 @@
 import React from "react"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faSquareGithub } from "@fortawesome/free-brands-svg-icons"
 
-import "../utils/fontawesome"
 import "../styling/gitlink.sass"
 
-class GitLink extends React.Component {
-	constructor(props) {
-		super(props);
-		this.state = { url: props.url };
-	}
+const GitLink = ({ url }) => (
+	<a className="github-link" href={url}>
+		<FontAwesomeIcon icon={faSquareGithub} />
+		<span>Github</span>
+	</a>
+)
 
-	render() {
-		return (
-			<a className="github-link" href={this.state.url}>
-				<FontAwesomeIcon icon={["fab", "github-square"]} />
-				<span className="github-link-text">Github</span>
-			</a>
-		);
-	}
-}
-
-export default GitLink;
+export default GitLink

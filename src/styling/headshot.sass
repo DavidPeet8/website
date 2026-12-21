@@ -1,25 +1,15 @@
-@import "./colorscheme"
-
-.caption
-	margin-top: 10px
+@use "./colorscheme" as *
 
 .headshot
-	margin: 0 10px
-	display: flex
-	flex-direction: column
-	flex-wrap: nowrap
-	flex-basis: 35%
-	text-align: center
-	align-items: center
+	margin: 30px 10px 0
 	color: $secondary
+	text-align: center
 
-.headshot > .img-wrapper
-	position: relative
-	border-radius: 100%
-	-webkit-border-radius: 100%
-	-mox-border-radius: 100%
-	overflow: hidden
-	height: 0
-	width: 80%
-	max-width: 500px
-	padding-bottom: 80%
+	a
+		display: block
+		width: 80%
+		max-width: 400px
+		aspect-ratio: 1
+		margin: 0 auto 10px
+		border-radius: 50%
+		overflow: hidden
