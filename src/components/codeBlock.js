@@ -8,7 +8,7 @@ const CodeBlock = ({ children }) => {
 	return (
 		<Highlight code={code.trim()} language={className.replace("language-", "")} theme={themes.github}>
 			{({ className, style, tokens, getLineProps, getTokenProps }) => (
-				<pre className={className} style={{ ...style, padding: "20px", tabSize: 4 }}>
+				<pre className={className} style={{ ...style, padding: "20px", tabSize: 4, overflowX: "auto" }}>
 					{tokens.map((line, i) => (
 						<div key={i} {...getLineProps({ line })}>
 							{line.map((token, j) => (
