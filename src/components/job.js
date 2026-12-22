@@ -2,7 +2,13 @@ import React, { useState } from "react"
 
 import Location from "./location"
 
-const Job = ({ id, company, url, title, time, location, roles, splash, image, children }) => {
+const Role = ({ title, team }) => (
+	<p className="job-role">
+		{title} <span>/ {team ?? "-"}</span>
+	</p>
+)
+
+const Job = ({ id, company, url, title, team, time, location, roles, splash, image, children }) => {
 	const [open, setOpen] = useState(false)
 
 	return (
@@ -14,21 +20,21 @@ const Job = ({ id, company, url, title, time, location, roles, splash, image, ch
 						<a href={url}>{company}</a>
 					</h3>
 					<Location>{location}</Location>
+					<p className="meta">{time}</p>
 				</div>
-				{!roles && <p className="job-role">{title}</p>}
+				{!roles && <Role title={title} team={team} />}
 				<p>{splash}</p>
 				{roles && (
 					<ol className="job-timeline">
 						{roles.map((role) => (
-							<li key={role.title}>
-								<p className="job-role">{role.title}</p>
+							<li key={role.title + role.team} className={role.time.endsWith("Present") ? "current" : undefined}>
+								<Role {...role} />
 								<p className="meta">{role.time}</p>
 							</li>
 						))}
 					</ol>
 				)}
 			</div>
-			<p className="meta">{time}</p>
 			<button
 				type="button"
 				className="job-toggle"

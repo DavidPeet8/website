@@ -11,10 +11,12 @@ export const query = graphql`
 			title
 			company
 			url
+			team
 			time
 			location
 			roles {
 				title
+				team
 				time
 			}
 			type
