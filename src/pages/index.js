@@ -1,6 +1,7 @@
 import React from "react"
 import { graphql } from "gatsby"
 
+import Experience from "../components/experience"
 import Headshot from "../components/headshot"
 import Nav from "../components/nav"
 import PageHead from "../components/pageHead"
@@ -27,7 +28,7 @@ const IndexPage = ({ data }) => (
 
 			<section id="experience" className="section">
 				<h2>Experience</h2>
-				<TileList entries={data.allMdx.nodes} type="position" limit={4} />
+				<Experience entries={data.allMdx.nodes} />
 			</section>
 		</main>
 	</>
@@ -40,7 +41,7 @@ export const query = graphql`
 			sort: { frontmatter: { index: DESC } }
 		) {
 			nodes {
-				...TileListEntry
+				...Entry
 			}
 		}
 	}

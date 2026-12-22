@@ -3,7 +3,7 @@ import { getSrc, getSrcSet } from "gatsby-plugin-image"
 
 import "../styling/tile.sass"
 
-const Tile = ({ id, title, company, time, roles, splash, image, onClick }) => (
+const Tile = ({ id, title, time, splash, image, onClick }) => (
 	<button type="button" id={id} className="tile" onClick={onClick}>
 		<img
 			className="tile-image"
@@ -15,15 +15,8 @@ const Tile = ({ id, title, company, time, roles, splash, image, onClick }) => (
 			loading="lazy"
 		/>
 		<span className="tile-text">
-			<span className="tile-title">{company || title}</span>
-			{company && !roles && <span className="tile-role">{title}</span>}
+			<span className="tile-title">{title}</span>
 			<span className="tile-splash">{splash}</span>
-			{roles?.map((role) => (
-				<span key={role.title} className="tile-step">
-					<span className="tile-role">{role.title}</span>
-					<span className="tile-time">{role.time}</span>
-				</span>
-			))}
 		</span>
 		{time && <span className="tile-time">{time}</span>}
 	</button>

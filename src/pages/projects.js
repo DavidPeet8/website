@@ -24,7 +24,7 @@ export const query = graphql`
 			sort: { frontmatter: { index: DESC } }
 		) {
 			nodes {
-				...TileListEntry
+				...Entry
 			}
 		}
 	}
