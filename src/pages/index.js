@@ -7,6 +7,7 @@ import Nav from "../components/nav"
 import PageHead from "../components/pageHead"
 import TileList from "../components/tileList"
 import About from "../content/about.mdx"
+import { structuredData } from "../utils/structuredData"
 
 import "../styling/index.sass"
 
@@ -49,10 +50,12 @@ export const query = graphql`
 
 export const Head = () => (
 	<PageHead
-		title="David Peet - Software Developer"
-		description="Hi, I'm David - I'm a software engineer and this is my website! Come check out my development projects!"
+		title="David Peet - Senior Software Engineer at Uber"
+		description="David Peet is a senior software engineer on Uber's Internet Traffic team in New York City, working on edge networking. See his experience, projects and Envoy contributions."
 		path="/"
-	/>
+	>
+		<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+	</PageHead>
 )
 
 export default IndexPage

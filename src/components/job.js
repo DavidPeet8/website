@@ -8,11 +8,11 @@ const Role = ({ title, team }) => (
 	</p>
 )
 
-const Job = ({ id, company, url, title, team, time, location, roles, splash, image, children }) => {
+const Job = ({ id, company, url, title, team, time, location, roles, splash, image, hidden, children }) => {
 	const [open, setOpen] = useState(false)
 
 	return (
-		<article id={id} className="job">
+		<article id={id} className="job" hidden={hidden}>
 			<img className="job-logo" src={image.publicURL} alt="" />
 			<div className="job-summary">
 				<div className="job-heading">

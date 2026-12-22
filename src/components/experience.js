@@ -10,15 +10,20 @@ const RECENT = 3
 const Experience = ({ entries }) => {
 	const [showAll, setShowAll] = useState(false)
 	const jobs = entries.filter(({ frontmatter }) => frontmatter.type === "position")
-	const visible = showAll ? jobs : jobs.slice(0, RECENT)
 
 	return (
 		<>
 			<div className="jobs">
-				{visible.map(({ frontmatter, parent }) => {
+				{jobs.map(({ frontmatter, parent }, i) => {
 					const Content = getContent(parent.relativePath)
 					return (
-						<Job key={parent.relativePath} id={`position-${parent.name}`} {...frontmatter}>
+						// Earlier roles are hidden rather than left out, so search engines can still read them
+						<Job
+							key={parent.relativePath}
+							id={`position-${parent.name}`}
+							{...frontmatter}
+							hidden={!showAll && i >= RECENT}
+						>
 							<Content />
 						</Job>
 					)
