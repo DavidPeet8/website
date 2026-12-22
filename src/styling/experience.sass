@@ -41,12 +41,16 @@
 .job-summary .job-role
 	color: var(--text)
 
-.job-meta
-	text-align: right
-	white-space: nowrap
+.job-heading
+	display: flex
+	flex-wrap: wrap
+	align-items: baseline
+	column-gap: 14px
 
-.job-meta p, .job-timeline .job-time
+// Dates and locations
+.job .job-meta
 	margin: 0
+	white-space: nowrap
 	font: 0.8125rem/1.9 var(--mono)
 
 // A promotion at the same company: newest role first, joined by a line on the left
@@ -148,13 +152,7 @@
 
 	// The overall dates would stack under the timeline and read as another step
 	.job-summary:has(.job-timeline) + .job-meta
-		margin-top: 10px
-
-		.job-time
-			display: none
-
-	.job-meta
-		text-align: left
+		display: none
 
 	.job-details
 		grid-column: 1 / -1

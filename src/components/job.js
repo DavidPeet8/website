@@ -9,9 +9,14 @@ const Job = ({ id, company, url, title, time, location, roles, splash, image, ch
 		<article id={id} className="job">
 			<img className="job-logo" src={image.publicURL} alt="" />
 			<div className="job-summary">
-				<h3>
-					<a href={url}>{company}</a>
-				</h3>
+				<div className="job-heading">
+					<h3>
+						<a href={url}>{company}</a>
+					</h3>
+					<p className="job-meta">
+						<FontAwesomeIcon icon={faLocationDot} /> {location}
+					</p>
+				</div>
 				{!roles && <p className="job-role">{title}</p>}
 				<p>{splash}</p>
 				{roles && (
@@ -19,18 +24,13 @@ const Job = ({ id, company, url, title, time, location, roles, splash, image, ch
 						{roles.map((role) => (
 							<li key={role.title}>
 								<p className="job-role">{role.title}</p>
-								<p className="job-time">{role.time}</p>
+								<p className="job-meta">{role.time}</p>
 							</li>
 						))}
 					</ol>
 				)}
 			</div>
-			<div className="job-meta">
-				<p className="job-time">{time}</p>
-				<p>
-					<FontAwesomeIcon icon={faLocationDot} /> {location}
-				</p>
-			</div>
+			<p className="job-meta">{time}</p>
 			<button
 				type="button"
 				className="job-toggle"
