@@ -24,7 +24,7 @@ const TileList = ({ entries, type, limit = Infinity }) => {
 						{...frontmatter}
 						key={parent.relativePath}
 						id={`${type}-${parent.name}`}
-						image={image.publicURL}
+						image={image}
 						onClick={() => setOpenPath(parent.relativePath)}
 					/>
 				))}
@@ -59,6 +59,9 @@ export const query = graphql`
 			splash
 			image {
 				publicURL
+				childImageSharp {
+					gatsbyImageData(width: 760, formats: [WEBP], placeholder: NONE)
+				}
 			}
 		}
 		parent {
