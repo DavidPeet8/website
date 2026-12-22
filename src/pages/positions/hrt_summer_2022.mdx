@@ -23,7 +23,7 @@ splash: Building infrastructure powering the world's most advanced automated tra
 
 While I was at HRT, I had the opportunity to work with two teams over two 5-week rotations.
 
-# Distributed Compute
+## Distributed Compute
 
 The first team I worked on was the distributed compute team, responsible for developing and maintaining HRT's internal distributed compute system - *Sched*. Sched runs research jobs, builds developer code, and runs jobs in the live trading environment. Throughout this rotation, I was able to take on three projects.
 
@@ -33,7 +33,7 @@ The first team I worked on was the distributed compute team, responsible for dev
 
 **Compression at Rest within Sched:** The final project I worked on in my first rotation was compression at rest within sched orchestration nodes. After a developer sends a job to sched, the job context is queued on the orchestration node. From here, the orchestration node will dispatch the enqueued jobs to the compute cluster for evaluation. The issue here is what happens if multiple jobs are submitted that share a lot of common data - say an 800MB Pandas data frame? Currently, such a  data frame would be stored once with each job submitted to sched. As a result, submitting large jobs that share data can quickly exhaust machine resources. To prevent this, I implemented a compressor based on the LZW algorithm using an external codebook. The choice of external codebook allows the codebook to persist across runs of the compressor, and thus compress data replicated across enqueued jobs.
 
-# Acceleration
+## Acceleration
 
 During my second rotation, I worked with the Acceleration team, responsible for developing tools that make algorithm developers (those that create trading strategies) faster & more effective. During this rotation, I worked on performance benchmarking, profiling and optimization of our internal graph compute framework **Giraffe**. The use case backing this framework is as follows:
 1. Algo developers invent a metric based on data from the markets / other sources that they wish to use in their trading strategy
