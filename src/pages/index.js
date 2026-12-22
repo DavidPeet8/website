@@ -22,39 +22,51 @@ const IndexPage = ({ data }) => {
 	const Content = openPath && mdxModules(`./${openPath}`).default
 
 	return (
-		<main className="content">
-			<Headshot />
-			<div className="about">
-				<About />
-			</div>
+		<>
+			<header className="nav-bar">
+				<nav className="nav">
+					<a href="/">David Peet</a>
+					{sections.map(({ id, title }) => (
+						<a key={id} href={`#${id}`}>{title}</a>
+					))}
+					<a href="https://github.com/DavidPeet8">GitHub</a>
+				</nav>
+			</header>
 
-			{sections.map(({ id, type, title }) => (
-				<React.Fragment key={id}>
-					<div id={id} className="section">
-						<h2>{title}</h2>
+			<main className="content">
+				<div className="hero">
+					<div className="about">
+						<About />
 					</div>
-					{data.allMdx.nodes
-						.filter(({ frontmatter }) => frontmatter.type === type)
-						.map(({ frontmatter, parent }) => (
-							<Tile
-								key={parent.relativePath}
-								id={`${type}-${parent.name}`}
-								type={type}
-								title={frontmatter.title}
-								splash={frontmatter.splash}
-								image={frontmatter.image.publicURL}
-								onClick={() => setOpenPath(parent.relativePath)}
-							/>
-						))}
-				</React.Fragment>
-			))}
+					<Headshot />
+				</div>
+
+				{sections.map(({ id, type, title }) => (
+					<section key={id} id={id} className="section">
+						<h2>{title}</h2>
+						<div className={`tiles-${type}`}>
+							{data.allMdx.nodes
+								.filter(({ frontmatter }) => frontmatter.type === type)
+								.map(({ frontmatter: { image, ...frontmatter }, parent }) => (
+									<Tile
+										{...frontmatter}
+										key={parent.relativePath}
+										id={`${type}-${parent.name}`}
+										image={image.publicURL}
+										onClick={() => setOpenPath(parent.relativePath)}
+									/>
+								))}
+						</div>
+					</section>
+				))}
+			</main>
 
 			{Content && (
 				<Modal onClose={() => setOpenPath(null)}>
 					<Content />
 				</Modal>
 			)}
-		</main>
+		</>
 	)
 }
 
@@ -67,6 +79,8 @@ export const query = graphql`
 			nodes {
 				frontmatter {
 					title
+					company
+					time
 					type
 					splash
 					image {

@@ -1,10 +1,15 @@
-@use "./colorscheme" as *
-
 .github-link
-	padding: 10px
-	border-radius: 4px
-	background-color: $primary
-	color: $secondary
+	display: inline-flex
+	align-items: center
+	gap: 8px
+	padding: 4px 12px
+	border: 1px solid var(--border-strong)
+	border-radius: 8px
+	color: var(--text)
+	font-size: 0.9375rem
+	text-decoration: none
+	vertical-align: middle
+	transition: background-color 0.12s
 
-	span
-		margin-left: 10px
+	&:hover
+		background: var(--surface-raised)

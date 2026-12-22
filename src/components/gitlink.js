@@ -7,7 +7,7 @@ import "../styling/gitlink.sass"
 const GitLink = ({ url }) => (
 	<a className="github-link" href={url}>
 		<FontAwesomeIcon icon={faSquareGithub} />
-		<span>Github</span>
+		GitHub
 	</a>
 )
 

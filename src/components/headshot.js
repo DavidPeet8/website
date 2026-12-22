@@ -19,12 +19,12 @@ const Headshot = () => {
 	}, [])
 
 	return (
-		<div className="headshot">
+		<figure className="headshot">
 			<a href="https://github.com/DavidPeet8">
-				<StaticImage src="../images/profile.webp" alt="David Peet" width={400} />
+				<StaticImage src="../images/profile.webp" alt="David Peet" width={600} aspectRatio={7 / 8} loading="eager" />
 			</a>
-			<em>{caption}</em>
-		</div>
+			<figcaption>{caption}</figcaption>
+		</figure>
 	)
 }
 

@@ -1,42 +1,135 @@
-@use "./colorscheme" as *
-
-// Each tile sets its own image through the --tile-image custom property
 .tile
-	display: block
+	display: grid
+	box-sizing: border-box
 	width: 100%
-	margin: 20px 0
 	padding: 0
-	border: 0
-	border-radius: 4px
-	background: $light-gradient
-	color: $secondary-text
+	border: 1px solid var(--border)
+	border-radius: 16px
+	background: var(--surface)
+	color: var(--text-muted)
 	font: inherit
 	text-align: left
 	overflow: hidden
 	cursor: pointer
+	transition: background-color 0.12s, border-color 0.12s, transform 0.12s
 
-.tile-body
+	&:hover
+		border-color: var(--border-strong)
+		background: var(--surface-raised)
+
+	&:active
+		transform: scale(0.99)
+
+.tile-text
 	display: block
-	min-height: 134px
-	padding: 20px 20px 36px
-	border: 15px solid $secondary-transparent
-	background: $secondary-transparent center / contain no-repeat padding-box
-	background-image: var(--tile-image)
-	background-blend-mode: overlay
+	min-width: 0
 
 .tile-title
 	display: block
-	margin: 0.67em 0
-	font-size: 2em
-	font-weight: bold
+	color: var(--text)
+	font-size: 1.1875rem
+	font-weight: 600
+	letter-spacing: -0.02em
 
-.tile-project
-	background: var(--tile-image) center / cover
+.tile-role
+	display: block
+	color: var(--text)
 
-	.tile-body
-		background-image: none
+.tile-splash
+	display: block
+	margin-top: 4px
+	text-wrap: pretty
 
-@media (max-width: 599px)
+.tile-time
+	font: 0.8125rem/1.9 var(--mono)
+	white-space: nowrap
+
+.tile-image
+	display: block
+	box-sizing: border-box
+	width: 100%
+
+.tiles-open-source .tile
+	grid-template-columns: 1fr auto
+	align-items: center
+	gap: 24px 48px
+	padding: clamp(24px, 4vw, 40px)
+
+	.tile-image
+		grid-area: 1 / 2
+		width: clamp(150px, 24vw, 260px)
+
+	.tile-title
+		margin-bottom: 8px
+		font-size: 1.75rem
+
+	.tile-time
+		grid-column: 1
+
+.tiles-position
+	border-top: 1px solid var(--border)
+
 	.tile
-		margin: 0
+		grid-template-columns: 132px 1fr auto
+		align-items: start
+		gap: 28px
+		padding: 24px 0
+		border: 0
+		border-bottom: 1px solid var(--border)
 		border-radius: 0
+		background: none
+
+		// Brighten the content instead of the row, which has no side padding to hold a fill
+		&:hover .tile-splash, &:hover .tile-time
+			color: var(--text)
+
+	.tile-splash, .tile-time
+		transition: color 0.12s
+
+	// Company logos are drawn for light backgrounds
+	.tile-image
+		height: 72px
+		padding: 14px 16px
+		border-radius: 12px
+		background: var(--pastel)
+		object-fit: contain
+
+.tiles-project
+	display: grid
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr))
+	gap: 20px
+
+	.tile
+		grid-template-rows: auto 1fr auto
+
+	.tile-image
+		aspect-ratio: 2
+		border-bottom: 1px solid var(--border)
+		object-fit: cover
+		object-position: left center
+
+	.tile-text
+		padding: 20px 22px 12px
+
+	.tile-time
+		padding: 0 22px 20px
+
+// Its content is centred, unlike the other screenshots
+#project-newtab .tile-image
+	object-position: center
+
+@media (max-width: 639px)
+	.tiles-open-source .tile
+		grid-template-columns: 1fr
+
+		.tile-image
+			grid-area: auto
+
+	.tiles-position .tile
+		grid-template-columns: 84px 1fr
+		gap: 4px 18px
+
+		.tile-image
+			grid-row: span 2
+			height: 56px
+			padding: 10px

@@ -6,9 +6,9 @@ const CodeBlock = ({ children }) => {
 	const { className = "", children: code } = children.props
 
 	return (
-		<Highlight code={code.trim()} language={className.replace("language-", "")} theme={themes.github}>
+		<Highlight code={code.trim()} language={className.replace("language-", "")} theme={themes.vsDark}>
 			{({ className, style, tokens, getLineProps, getTokenProps }) => (
-				<pre className={className} style={{ ...style, padding: "20px", tabSize: 4, overflowX: "auto" }}>
+				<pre className={className} style={{ ...style, padding: "20px", borderRadius: 10, font: "0.875rem/1.6 var(--mono)", tabSize: 4, overflowX: "auto" }}>
 					{tokens.map((line, i) => (
 						<div key={i} {...getLineProps({ line })}>
 							{line.map((token, j) => (

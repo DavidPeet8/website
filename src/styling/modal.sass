@@ -1,50 +1,56 @@
-@use "./colorscheme" as *
-
 .modal
-	top: 30%
-	left: 50%
-	transform: translate(-50%, -30%)
 	box-sizing: border-box
-	width: 80%
+	width: min(760px, 100% - 48px)
 	max-width: none
-	max-height: 80%
-	margin: 0
+	max-height: min(860px, 100% - 64px)
+	margin: auto
 	padding: 0
-	border: 0
-	border-radius: 4px
-	background: $light-gradient
-	color: black
+	border: 1px solid var(--border-strong)
+	border-radius: 20px
+	background: var(--surface)
 	overflow: auto
+	overscroll-behavior: contain
 
 	&::backdrop
-		background: none
+		background: rgba(12, 10, 9, 0.7)
+		backdrop-filter: blur(6px)
+
+	@media (prefers-reduced-motion: no-preference)
+		animation: modal-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1)
+
+@keyframes modal-in
+	from
+		opacity: 0
+		transform: translateY(12px) scale(0.985)
 
 .modal-body
 	box-sizing: border-box
 	min-height: 100%
-	padding: 20px
+	padding: clamp(24px, 5vw, 48px)
 
 .modal-close
 	position: sticky
-	top: 8px
+	top: 12px
 	float: right
 	width: 44px
 	height: 44px
-	margin: -12px -12px 0 0
+	margin: -8px -8px 0 12px
 	padding: 0
-	border: 0
+	border: 1px solid var(--border)
 	border-radius: 50%
-	background: $secondary-transparent
-	color: inherit
+	background: var(--surface-raised)
+	color: var(--text)
 	font: inherit
 	cursor: pointer
+	transition: border-color 0.12s
+
+	&:hover
+		border-color: var(--border-strong)
 
 @media (max-width: 599px)
 	.modal
-		top: 0
-		left: 0
-		transform: none
 		width: 100%
 		height: 100%
 		max-height: none
+		border: 0
 		border-radius: 0
