@@ -5,7 +5,7 @@ import { getContent } from "../utils/entries"
 
 import "../styling/experience.sass"
 
-const RECENT = 4
+const RECENT = 3
 
 const Experience = ({ entries }) => {
 	const [showAll, setShowAll] = useState(false)

@@ -1,6 +1,6 @@
 import React, { useState } from "react"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons"
+
+import Location from "./location"
 
 const Job = ({ id, company, url, title, time, location, roles, splash, image, children }) => {
 	const [open, setOpen] = useState(false)
@@ -13,9 +13,7 @@ const Job = ({ id, company, url, title, time, location, roles, splash, image, ch
 					<h3>
 						<a href={url}>{company}</a>
 					</h3>
-					<p className="job-meta">
-						<FontAwesomeIcon icon={faLocationDot} /> {location}
-					</p>
+					<Location>{location}</Location>
 				</div>
 				{!roles && <p className="job-role">{title}</p>}
 				<p>{splash}</p>
@@ -24,13 +22,13 @@ const Job = ({ id, company, url, title, time, location, roles, splash, image, ch
 						{roles.map((role) => (
 							<li key={role.title}>
 								<p className="job-role">{role.title}</p>
-								<p className="job-meta">{role.time}</p>
+								<p className="meta">{role.time}</p>
 							</li>
 						))}
 					</ol>
 				)}
 			</div>
-			<p className="job-meta">{time}</p>
+			<p className="meta">{time}</p>
 			<button
 				type="button"
 				className="job-toggle"
