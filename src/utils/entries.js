@@ -12,6 +12,7 @@ export const query = graphql`
 			company
 			url
 			time
+			location
 			roles {
 				title
 				time

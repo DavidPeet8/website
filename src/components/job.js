@@ -1,6 +1,8 @@
 import React, { useState } from "react"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faLocationDot } from "@fortawesome/free-solid-svg-icons"
 
-const Job = ({ id, company, url, title, time, roles, splash, image, children }) => {
+const Job = ({ id, company, url, title, time, location, roles, splash, image, children }) => {
 	const [open, setOpen] = useState(false)
 
 	return (
@@ -23,7 +25,12 @@ const Job = ({ id, company, url, title, time, roles, splash, image, children }) 
 					</ol>
 				)}
 			</div>
-			<p className="job-time">{time}</p>
+			<div className="job-meta">
+				<p className="job-time">{time}</p>
+				<p>
+					<FontAwesomeIcon icon={faLocationDot} /> {location}
+				</p>
+			</div>
 			<button
 				type="button"
 				className="job-toggle"
