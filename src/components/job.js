@@ -1,13 +1,15 @@
 import React, { useState } from "react"
 
-const Job = ({ id, company, title, time, roles, splash, image, children }) => {
+const Job = ({ id, company, url, title, time, roles, splash, image, children }) => {
 	const [open, setOpen] = useState(false)
 
 	return (
 		<article id={id} className="job">
 			<img className="job-logo" src={image.publicURL} alt="" />
 			<div className="job-summary">
-				<h3>{company}</h3>
+				<h3>
+					<a href={url}>{company}</a>
+				</h3>
 				{!roles && <p className="job-role">{title}</p>}
 				<p>{splash}</p>
 				{roles && (
