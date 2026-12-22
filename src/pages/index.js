@@ -6,7 +6,7 @@ import Headshot from "../components/headshot"
 import Nav from "../components/nav"
 import PageHead from "../components/pageHead"
 import TileList from "../components/tileList"
-import About from "./about.mdx"
+import About from "../content/about.mdx"
 
 import "../styling/index.sass"
 

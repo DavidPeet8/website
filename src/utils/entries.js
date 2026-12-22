@@ -1,7 +1,7 @@
 import { graphql } from "gatsby"
 
 // GraphQL only exposes raw MDX source, so the compiled components are imported via webpack instead
-const mdxModules = require.context("../pages", true, /\.mdx$/)
+const mdxModules = require.context("../content", true, /\.mdx$/)
 
 export const getContent = (relativePath) => mdxModules(`./${relativePath}`).default
 

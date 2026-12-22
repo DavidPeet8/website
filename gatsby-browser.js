@@ -11,7 +11,6 @@ import "./src/styling/global.sass"
 
 const components = { a: Link, pre: CodeBlock, GitLink }
 
-// Wraps every page, since Gatsby also builds a standalone page for each .mdx file in src/pages
 export const wrapRootElement = ({ element }) => (
 	<MDXProvider components={components}>{element}</MDXProvider>
 )
