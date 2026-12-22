@@ -4,7 +4,7 @@ import { getSrc, getSrcSet } from "gatsby-plugin-image"
 import "../styling/tile.sass"
 
 const Tile = ({ id, title, time, splash, image, onClick }) => (
-	<button type="button" id={id} className="tile" onClick={onClick}>
+	<button type="button" id={id} className="tile" onClick={onClick} data-umami-event="Open project" data-umami-event-project={title}>
 		<img
 			className="tile-image"
 			// SVG logos have no resized versions, so they use the original file

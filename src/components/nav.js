@@ -1,6 +1,8 @@
 import React from "react"
 import { Link } from "gatsby"
 
+import ExternalLink from "./link"
+
 import "../styling/nav.sass"
 
 const Nav = () => (
@@ -10,7 +12,7 @@ const Nav = () => (
 			<Link to="/#open-source">Open Source</Link>
 			<Link to="/#experience">Experience</Link>
 			<Link to="/projects/">Projects</Link>
-			<a href="https://github.com/DavidPeet8">GitHub</a>
+			<ExternalLink href="https://github.com/DavidPeet8">GitHub</ExternalLink>
 		</nav>
 	</header>
 )

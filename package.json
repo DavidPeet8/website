@@ -23,7 +23,6 @@
 		"@fortawesome/react-fontawesome": "^3.5.0",
 		"@mdx-js/react": "^2.3.0",
 		"gatsby": "^5.16.1",
-		"gatsby-plugin-google-analytics": "^5.16.0",
 		"gatsby-plugin-image": "^3.16.0",
 		"gatsby-plugin-manifest": "^5.16.0",
 		"gatsby-plugin-mdx": "^5.16.0",

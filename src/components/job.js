@@ -42,6 +42,9 @@ const Job = ({ id, company, url, title, team, time, location, roles, splash, ima
 				aria-controls={`${id}-details`}
 				aria-label={`${open ? "Show less" : "Show more"} about ${company}, ${title}`}
 				onClick={() => setOpen(!open)}
+				data-umami-event={open ? undefined : "Show more"}
+				data-umami-event-company={company}
+				data-umami-event-role={title}
 			>
 				{open ? "Show less" : "Show more"}
 			</button>

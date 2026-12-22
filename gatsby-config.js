@@ -4,12 +4,6 @@ module.exports = {
 	},
 	plugins: [
 		"gatsby-plugin-sass",
-		{
-			resolve: "gatsby-plugin-google-analytics",
-			options: {
-				trackingId: "G-7YSX82SJKY",
-			},
-		},
 		"gatsby-plugin-image",
 		"gatsby-plugin-sitemap",
 		{
