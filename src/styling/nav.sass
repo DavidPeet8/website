@@ -1,0 +1,38 @@
+.nav-bar
+	position: sticky
+	top: 0
+	z-index: 1
+	border-bottom: 1px solid var(--border)
+	background: rgba(22, 20, 19, 0.8)
+	backdrop-filter: blur(14px)
+
+.nav
+	display: flex
+	box-sizing: border-box
+	max-width: 1120px
+	margin: 0 auto
+	padding: 0 var(--gutter)
+	align-items: center
+	gap: clamp(16px, 3vw, 28px)
+	height: 60px
+	font-size: 0.9375rem
+
+	a
+		padding: 10px 0
+		color: var(--text-muted)
+		text-decoration: none
+		white-space: nowrap
+		transition: color 0.12s
+
+		&:hover
+			color: var(--text)
+
+		&:first-child
+			margin-right: auto
+			color: var(--text)
+			font-weight: 600
+
+@media (max-width: 479px)
+	// Not enough room for the section links, and the home page is short enough to scroll
+	.nav a[href*="#"]
+		display: none

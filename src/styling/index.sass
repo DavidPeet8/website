@@ -1,41 +1,14 @@
-.nav, .content
+.content
 	box-sizing: border-box
 	max-width: 1120px
 	margin: 0 auto
-	padding: 0 var(--gutter)
+	padding: 0 var(--gutter) 128px
 
-.nav-bar
-	position: sticky
-	top: 0
-	z-index: 1
-	border-bottom: 1px solid var(--border)
-	background: rgba(22, 20, 19, 0.8)
-	backdrop-filter: blur(14px)
-
-.nav
-	display: flex
-	align-items: center
-	gap: clamp(16px, 3vw, 28px)
-	height: 60px
-	font-size: 0.9375rem
-
-	a
-		padding: 10px 0
-		color: var(--text-muted)
-		text-decoration: none
-		white-space: nowrap
-		transition: color 0.12s
-
-		&:hover
-			color: var(--text)
-
-		&:first-child
-			margin-right: auto
-			color: var(--text)
-			font-weight: 600
-
-.content
-	padding-bottom: 128px
+.page-title
+	margin: 0
+	padding: clamp(48px, 7vw, 88px) 0 clamp(28px, 4vw, 44px)
+	font-size: clamp(2.5rem, 6vw, 4rem)
+	letter-spacing: -0.045em
 
 .hero
 	display: grid
@@ -73,8 +46,3 @@
 
 	.headshot
 		order: -1
-
-@media (max-width: 479px)
-	// The section links don't fit; the page is a single scroll anyway
-	.nav a[href^="#"]
-		display: none

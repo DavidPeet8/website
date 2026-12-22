@@ -44,6 +44,39 @@
 	font: 0.8125rem/1.9 var(--mono)
 	white-space: nowrap
 
+// One role in a promotion timeline, newest first, joined by a line on the left
+.tile-step
+	position: relative
+	display: block
+	padding: 16px 0 0 26px
+
+	.tile-time
+		display: block
+
+	&::before
+		content: ""
+		position: absolute
+		top: 24px
+		left: 0
+		box-sizing: border-box
+		width: 11px
+		height: 11px
+		border: 2px solid var(--text-muted)
+		border-radius: 50%
+
+	&:has(+ &)::after
+		content: ""
+		position: absolute
+		top: 39px
+		bottom: -20px
+		left: 5px
+		width: 1px
+		background: var(--border-strong)
+
+.tile-splash + .tile-step::before
+	border-color: var(--accent)
+	background: var(--accent)
+
 .tile-image
 	display: block
 	box-sizing: border-box
@@ -94,6 +127,21 @@
 		background: var(--pastel)
 		object-fit: contain
 
+.tiles-toggle
+	margin-top: 20px
+	padding: 10px 18px
+	border: 1px solid var(--border-strong)
+	border-radius: 10px
+	background: none
+	color: var(--text)
+	font: inherit
+	font-size: 0.9375rem
+	cursor: pointer
+	transition: background-color 0.12s
+
+	&:hover
+		background: var(--surface-raised)
+
 .tiles-project
 	display: grid
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr))
@@ -133,3 +181,7 @@
 			grid-row: span 2
 			height: 56px
 			padding: 10px
+
+	// The overall dates would stack under the timeline and read as another step
+	.tile-text:has(.tile-step) + .tile-time
+		display: none
